@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Agenda 💅</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body { font-family: Arial; background:#fff0fb; padding:15px;}
+input, select, button { width:100%; padding:10px; margin:5px 0; border-radius:10px;}
+button { background:#b76eb8; color:white; border:none;}
+.card { background:white; padding:10px; margin-top:10px; border-radius:10px;}
+</style>
+</head>
+
+<body>
+
+<h2>Agenda 💅</h2>
+
+<input id="nombre" placeholder="Nombre">
+<input id="telefono" placeholder="Teléfono">
+
+<select id="servicio">
+  <option>Acrílico</option>
+  <option>Rubber</option>
+  <option>Peinado</option>
+  <option>Maquillaje</option>
+  <option>Peinado + Maquillaje</option>
+</select>
+
+<input type="datetime-local" id="fecha">
+<input id="total" placeholder="Total">
+<input id="anticipo" placeholder="Anticipo">
+
+<button onclick="agregar()">Guardar</button>
+<button onclick="cargar()">Actualizar 🔄</button>
+
+<div id="lista"></div>
+
+<script>
+
+let API = "PEGA_AQUI_TU_URL";
+
+async function agregar() {
+  const data = {
+    nombre: document.getElementById("nombre").value,
+    telefono: document.getElementById("telefono").value,
+    servicio: document.getElementById("servicio").value,
+    fecha: document.getElementById("fecha").value,
+    total: document.getElementById("total").value,
+    anticipo: document.getElementById("anticipo").value
+  };
+
+  await fetch(API, {
+    method: "POST",
+    body: JSON.stringify(data)
+  });
+
+  alert("Guardado en Drive 🚀");
+  cargar();
+}
+
+async function cargar() {
+  const res = await fetch(API);
+  const data = await res.json();
+
+  const lista = document.getElementById("lista");
+  lista.innerHTML = "";
+
+  data.forEach(c => {
+    lista.innerHTML += `
+      <div class="card">
+        <b>${c.nombre}</b><br>
+        📞 ${c.telefono}<br>
+        💅 ${c.servicio}<br>
+        📅 ${c.fecha}<br>
+        💰 $${c.total}<br>
+        💵 $${c.anticipo}
+      </div>
+    `;
+  });
+}
+
+cargar();
+
+</script>
+
+</body>
+</html>
